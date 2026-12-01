@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ee">
+<title>Мои 14 дней</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f3ee; color: #292923; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+main { max-width: 560px; margin: auto; padding: 24px 16px 50px; }
+h1 { font-size: 29px; margin-bottom: 8px; }
+.subtitle { color: #77766f; margin-bottom: 24px; }
+.card { background: white; border-radius: 18px; padding: 18px; margin: 14px 0; }
+.progress-bg { height: 9px; background: #eae7e1; border-radius: 20px; overflow: hidden; }
+.progress { height: 9px; width: 0%; background: #667b68; transition: width .25s; }
+.stats { color: #74736d; font-size: 14px; margin-top: 9px; }
+.day { border-bottom: 1px solid #eeeae5; padding: 14px 0; }
+.day:last-child { border-bottom: none; }
+.day-title { font-weight: 650; margin-bottom: 12px; }
+.task { display: flex; align-items: center; gap: 11px; padding: 8px 0; cursor: pointer; font-size: 15px; }
+input[type=checkbox] { width: 22px; height: 22px; accent-color: #667b68; flex-shrink: 0; }
+textarea { width: 100%; margin-top: 10px; border: 1px solid #e8e4de; border-radius: 10px; padding: 11px; background: #faf9f7; font: inherit; font-size: 14px; resize: vertical; }
+button { background: #e9e6df; color: #333; border: none; border-radius: 10px; padding: 12px 16px; font-size: 14px; cursor: pointer; }
+.footer { color: #85837c; font-size: 12px; text-align: center; margin-top: 22px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Мои 14 дней 🌱</h1>
+  <div class="subtitle">Не идеальность, а движение. Маленькие шаги.</div>
+  <div class="card">
+    <strong>Мой прогресс</strong>
+    <div class="progress-bg" style="margin-top:14px"><div class="progress" id="progress"></div></div>
+    <div class="stats" id="stats">0 выполнений</div>
+  </div>
+  <div class="card">
+    <strong>Мои ориентиры</strong>
+    <p>🎵 Музыка — 4 раза в неделю, по 30 минут</p>
+    <p>📖 Чтение — 5 раз в неделю, по 20 минут</p>
+    <p>💼 Проект / доход — 2 конкретных действия за 14 дней</p>
+    <p>🫧 Замечать настроение и энергию без критики себя</p>
+  </div>
+  <div class="card" id="days"></div>
+  <button onclick="resetTracker()">Сбросить все отметки</button>
+  <div class="footer">Отметки сохраняются на этом устройстве автоматически.</div>
+</main>
+<script>
+const start = new Date(2026, 11, 2);
+const key = "my14daytracker_v1";
+let data = JSON.parse(localStorage.getItem(key) || "{}");
+function save() { localStorage.setItem(key, JSON.stringify(data)); render(); }
+function dateText(d) { return d.toLocaleDateString("ru-RU", { day: "numeric", month: "long", weekday: "short" }); }
+function render() {
+  const root = document.getElementById("days");
+  root.innerHTML = "";
+  let completed = 0;
+  const total = 42;
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const day = data[i] || {};
+    if (day.music) completed++;
+    if (day.reading) completed++;
+    if (day.project) completed++;
+    const section = document.createElement("div"); section.className = "day";
+    section.innerHTML = `
+      <div class="day-title">День ${i + 1} · ${dateText(d)}</div>
+      <label class="task"><input type="checkbox" ${day.music ? "checked" : ""} onchange="toggle(${i},'music',this.checked)"> 🎵 Музыка · 30 минут</label>
+      <label class="task"><input type="checkbox" ${day.reading ? "checked" : ""} onchange="toggle(${i},'reading',this.checked)"> 📖 Чтение · 20 минут</label>
+      <label class="task"><input type="checkbox" ${day.project ? "checked" : ""} onchange="toggle(${i},'project',this.checked)"> 💼 Действие для проекта / дохода</label>
+      <textarea rows="2" placeholder="Настроение, энергия, что помогло или мешало…" onchange="note(${i},this.value)">${day.note || ""}</textarea>`;
+    root.appendChild(section);
+  }
+  document.getElementById("progress").style.width = (completed / total * 100) + "%";
+  document.getElementById("stats").textContent = `${completed} из ${total} отметок · ${Math.round(completed/total*100)}%`;
+}
+function toggle(i, task, value) { if (!data[i]) data[i] = {}; data[i][task] = value; save(); }
+function note(i, value) { if (!data[i]) data[i] = {}; data[i].note = value; localStorage.setItem(key, JSON.stringify(data)); }
+function resetTracker() { if (confirm("Удалить все отметки за 14 дней?")) { data = {}; save(); } }
+render();
+</script>
+</body>
+</html>
