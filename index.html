@@ -44,17 +44,27 @@ html,body{max-width:100%;overflow-x:hidden}
 }
 
 
-/* Center the date control itself, not only its text */
-.hero .field{display:flex;flex-direction:column;align-items:center;width:100%;margin-left:auto;margin-right:auto}
+/* Center the complete date control within the hero card */
+.hero .field{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  width:100%;
+  margin-left:0;
+  margin-right:0;
+}
 .hero .field input[type="date"]{
   display:block;
+  position:static;
+  inset:auto;
+  align-self:center;
+  flex:0 1 260px;
   box-sizing:border-box;
-  width:100%;
-  max-width:250px;
+  width:min(100%, 260px);
+  max-width:260px;
   min-width:0;
   margin-left:auto;
   margin-right:auto;
-  justify-self:center;
   text-align:center;
   text-align-last:center;
   -webkit-appearance:none;
