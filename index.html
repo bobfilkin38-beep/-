@@ -72,9 +72,30 @@ html,body{max-width:100%;overflow-x:hidden}
 }
 .hero .field label{width:100%;text-align:center}
 
+
+/* Explicit wrapper for the native iOS date control */
+.date-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  padding:0 16px;
+  box-sizing:border-box;
+}
+.date-wrap input[type="date"]{
+  width:260px !important;
+  max-width:100% !important;
+  margin:0 auto !important;
+  display:block !important;
+  box-sizing:border-box !important;
+  text-align:center !important;
+  -webkit-appearance:none !important;
+  appearance:none !important;
+  border-radius:12px;
+}
 </style></head><body><main class="app">
 <header class="top"><div class="brand">✳ Мой ритм<small>ЛИЧНЫЙ ЕЖЕДНЕВНИК</small></div><div class="topright"><div class="date" id="topdate"></div><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">☀️</button></div></header>
-<section class="page active" id="today"><div class="hero"><div class="eyebrow">Твой день</div><h1>Спокойно. По шагу.</h1><p>Не нужно успеть всё. Достаточно быть на своей стороне и сделать один следующий шаг.</p><div class="field"><label>Выбрать дату</label><input type="date" id="date"></div></div>
+<section class="page active" id="today"><div class="hero"><div class="eyebrow">Твой день</div><h1>Спокойно. По шагу.</h1><p>Не нужно успеть всё. Достаточно быть на своей стороне и сделать один следующий шаг.</p><div class="field"><label>Выбрать дату</label><div class="date-wrap"><input type="date" id="date"></div></div></div>
 <div class="card"><div class="head"><h2>Ритм дня</h2><span class="pill" id="pct">0%</span></div><div class="track"><div class="fill" id="bar"></div></div><div class="meta"><span id="count">0 действий</span><span>Каждый шаг считается</span></div></div>
 <div class="grid"><div class="metric">🌙 <span>Сон</span><b id="sleepmetric">—</b></div><div class="metric">🌿 <span>Самочувствие</span><b id="moodmetric">—</b></div></div>
 <div class="card"><div class="head"><h2>Сон и восстановление</h2><span class="pill">без оценок</span></div><div class="twocol"><div class="field"><label>Лёг спать</label><input type="time" id="bed"></div><div class="field"><label>Проснулся</label><input type="time" id="wake"></div></div><div class="pill" id="sleeptotal">Укажи время сна</div></div>
