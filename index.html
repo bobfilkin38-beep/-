@@ -93,9 +93,36 @@ html,body{max-width:100%;overflow-x:hidden}
   appearance:none !important;
   border-radius:12px;
 }
+
+/* PERSONAL DASHBOARD 2.0 */
+:root{--bg:#100d18;--bg2:#191326;--paper:rgba(31,24,44,.9);--paper2:#241b35;--ink:#f7f1ff;--muted:#a99bbd;--line:rgba(211,174,255,.14);--accent:#d4a5ff;--accent2:#995cff;--soft:rgba(177,111,255,.15);--glow:rgba(169,91,255,.25);--shadow:0 16px 42px rgba(4,2,12,.32);--input:rgba(15,10,24,.7);--hero1:#34204f;--hero2:#1d1730}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(142,73,222,.24),transparent 40%),radial-gradient(ellipse at 92% 18%,rgba(91,51,163,.18),transparent 35%),var(--bg)}
+.app{max-width:760px;padding:18px 16px 112px}.top{margin-bottom:16px}.brand{font-size:17px;letter-spacing:-.55px}.brand small{color:#bda8d5;font-size:8px;letter-spacing:2.1px}
+.hero{padding:20px 20px 17px;border-radius:25px;margin-bottom:12px;background:linear-gradient(135deg,#3b2458,#251a3c 58%,#1b172d);box-shadow:0 14px 40px rgba(5,1,13,.3),inset 0 1px rgba(255,255,255,.07)}
+.hero:after{width:240px;height:240px;right:-110px;top:-145px;background:radial-gradient(circle,rgba(207,155,255,.22),transparent 70%)}
+.hero .eyebrow{font-size:9px;letter-spacing:2.3px}.hero h1{font-size:clamp(25px,6vw,32px);letter-spacing:-1.3px;margin:7px 0 6px}.hero p{font-size:12px;line-height:1.5;margin-bottom:12px;max-width:420px}
+.hero .date-field{margin:12px auto 0;display:flex;align-items:center;justify-content:center;gap:12px}.hero .date-field>label{width:auto;margin:0;font-size:9px;letter-spacing:1.4px;color:#c9b3df}
+.hero .date-wrap{position:relative;width:58px;height:58px;padding:0;display:grid;place-items:center;flex:none}
+.date-badge{width:54px;height:54px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(206,159,255,.22),rgba(145,83,220,.12));border:1px solid rgba(218,181,255,.42);box-shadow:0 0 22px rgba(164,93,255,.2),inset 0 1px rgba(255,255,255,.12);pointer-events:none}
+.date-badge b{font-size:21px;line-height:1;font-weight:800;letter-spacing:-.7px;color:#fff}.date-badge small{font-size:9px;text-transform:uppercase;letter-spacing:1.2px;color:#d4b8f2;margin-top:3px}
+.hero .date-wrap input[type=date]{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important;opacity:0;cursor:pointer;z-index:2}
+.card{border-radius:23px;padding:17px;margin:11px 0;background:linear-gradient(145deg,rgba(37,28,53,.94),rgba(27,22,40,.94));border-color:rgba(212,165,255,.12);box-shadow:0 12px 30px rgba(4,2,12,.22)}
+.head{margin-bottom:13px}.head h2,h2{font-size:15px;letter-spacing:-.25px}.pill{border-radius:30px}
+#pct{width:54px;height:54px;min-width:54px;padding:0;display:grid;place-items:center;position:relative;isolation:isolate;border:0;background:conic-gradient(var(--accent) var(--progress,0%),rgba(183,153,213,.16) 0);font-size:12px;font-weight:800;color:#fff}
+#pct:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#2b203d;z-index:-1}
+.track{height:7px;background:rgba(193,163,219,.13)}.fill{background:linear-gradient(90deg,#9652ff,#d5a5ff);box-shadow:0 0 14px rgba(183,112,255,.38)}
+.grid{gap:10px}.metric{border-radius:19px;padding:15px;background:linear-gradient(145deg,rgba(54,39,75,.9),rgba(35,27,51,.9));border-color:rgba(211,174,255,.12)}.metric b{font-size:21px;letter-spacing:-.8px}.metric span{font-size:10px}
+.area{border-radius:17px;background:rgba(255,255,255,.025);border-color:rgba(211,174,255,.1);padding:13px}.area strong{font-size:12px}.task{font-size:12px;padding:10px 0}.task input{width:18px;height:18px}
+.nav{background:rgba(18,13,28,.88);border-top-color:rgba(211,174,255,.13)}.nav button{border-radius:15px}.nav button.active{background:linear-gradient(145deg,rgba(166,99,255,.2),rgba(166,99,255,.08))}
+.btn{background:linear-gradient(135deg,#9b5bff,#7540c9);box-shadow:0 7px 20px rgba(153,92,255,.23)}.ghost{border-radius:14px}
+.field input,.field textarea,.field select,.add input{border-radius:14px}.scale button,.chip{border-radius:14px}.toast{border-radius:24px}
+@media(min-width:600px){.app{max-width:800px;padding:24px 24px 116px}.hero{padding:24px 28px}.card{padding:19px}}
+@media(max-width:430px){.app{padding-left:13px;padding-right:13px}.hero{padding:18px 16px 16px}.card{padding:15px}.hero .date-field{gap:10px}}
+@media(max-width:370px){.app{padding-left:10px;padding-right:10px}.top{gap:5px}.hero{padding:17px 13px}.card{padding:13px}.grid{gap:8px}.metric{padding:12px}.date-badge{width:50px;height:50px}.hero .date-wrap{width:54px;height:54px}}
+
 </style></head><body><main class="app">
 <header class="top"><div class="brand">✳ Мой ритм<small>ЛИЧНЫЙ ЕЖЕДНЕВНИК</small></div><div class="topright"><div class="date" id="topdate"></div><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">☀️</button></div></header>
-<section class="page active" id="today"><div class="hero"><div class="eyebrow">Твой день</div><h1>Спокойно. По шагу.</h1><p>Не нужно успеть всё. Достаточно быть на своей стороне и сделать один следующий шаг.</p><div class="field"><label>Выбрать дату</label><div class="date-wrap"><input type="date" id="date"></div></div></div>
+<section class="page active" id="today"><div class="hero"><div class="eyebrow">Твой день</div><h1>Спокойно. По шагу.</h1><p>Не нужно успеть всё. Достаточно быть на своей стороне и сделать один следующий шаг.</p><div class="field date-field"><label>ВЫБРАТЬ ДЕНЬ</label><div class="date-wrap"><span class="date-badge"><b id="dateNumber">—</b><small id="dateMonth">—</small></span><input type="date" id="date" aria-label="Выбрать дату"></div></div></div>
 <div class="card"><div class="head"><h2>Ритм дня</h2><span class="pill" id="pct">0%</span></div><div class="track"><div class="fill" id="bar"></div></div><div class="meta"><span id="count">0 действий</span><span>Каждый шаг считается</span></div></div>
 <div class="grid"><div class="metric">🌙 <span>Сон</span><b id="sleepmetric">—</b></div><div class="metric">🌿 <span>Самочувствие</span><b id="moodmetric">—</b></div></div>
 <div class="card"><div class="head"><h2>Сон и восстановление</h2><span class="pill">без оценок</span></div><div class="twocol"><div class="field"><label>Лёг спать</label><input type="time" id="bed"></div><div class="field"><label>Проснулся</label><input type="time" id="wake"></div></div><div class="pill" id="sleeptotal">Укажи время сна</div></div>
@@ -143,12 +170,12 @@ if(!mood.length&&!energy.length){$('wellbeingchart').innerHTML=empty;return}
 $('wellbeingchart').innerHTML='<svg class="trend-chart" viewBox="0 0 1000 120" preserveAspectRatio="none" role="img" aria-label="Динамика настроения и энергии от 1 до 5"><line x1="0" y1="12" x2="1000" y2="12" stroke="var(--line)" stroke-dasharray="4 7"/><line x1="0" y1="62" x2="1000" y2="62" stroke="var(--line)" stroke-dasharray="4 7"/><line x1="0" y1="112" x2="1000" y2="112" stroke="var(--line)" stroke-dasharray="4 7"/><g class="mood-line">'+line(mood)+'</g><g class="energy-line">'+line(energy)+'</g></svg><div class="chart-axis"><span>1 · низко</span><span>3 · средне</span><span>5 · высоко</span></div>';
 }
 function render(){
-let d=day();$('date').value=selected;$('topdate').textContent=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+let d=day();$('date').value=selected;$('dateNumber').textContent=String(parse(selected).getDate()).padStart(2,'0');$('dateMonth').textContent=parse(selected).toLocaleDateString('ru-RU',{month:'short'}).replace('.','');$('topdate').textContent=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 $('bed').value=d.sleep?.bed||'';$('wake').value=d.sleep?.wake||'';let sl=mins(d);$('sleeptotal').textContent=sl==null?'Укажи время сна и пробуждения':'Получилось поспать: '+duration(sl);$('sleepmetric').textContent=duration(sl);$('moodmetric').textContent=d.mood?['','😞','😕','😐','🙂','😊'][d.mood]+' '+d.mood+'/5':'—';
 ['mood','energy'].forEach(k=>$(k).querySelectorAll('button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===d[k])));
 $('focus').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.v===d.focus));
 $('good').value=d.good||'';$('reflection').value=d.reflection||d.note||'';$('tomorrow').value=d.tomorrow||'';
-let n=done(d),t=total(d),p=t?Math.round(n/t*100):0;$('bar').style.width=p+'%';$('pct').textContent=p+'%';$('count').textContent=n+' из '+t+' действий';
+let n=done(d),t=total(d),p=t?Math.round(n/t*100):0;$('bar').style.width=p+'%';$('pct').style.setProperty('--progress',p+'%');$('pct').textContent=p+'%';$('count').textContent=n+' из '+t+' действий';
 let defs=[['music','🎵','Творчество и музыка','Писать, записывать, слушать','Музыка · 30 минут'],['body','🥊','Тело и энергия','Тренировка или восстановление','Позаботиться о теле'],['reading','📖','Развитие и мышление','Чтение и новые знания','Чтение · 20 минут'],['project','💼','Работа и реализация','Шаг к проекту или доходу','Действие для проекта / дохода']];
 $('tasks').innerHTML=defs.map(a=>'<div class="area"><strong>'+a[1]+' '+a[2]+'</strong><div class="sub">'+a[3]+'</div><label class="task '+(d.tasks[a[0]]?'done':'')+'"><input type="checkbox" data-task="'+a[0]+'" '+(d.tasks[a[0]]?'checked':'')+'><span>'+a[4]+'</span></label></div>').join('')+
 '<div class="area"><strong>✳ Дополнительные шаги</strong><div class="sub">Только то, что действительно важно сегодня</div>'+(d.custom||[]).map((x,i)=>'<label class="task '+(x.done?'done':'')+'"><input type="checkbox" data-custom="'+i+'" '+(x.done?'checked':'')+'><span>'+safe(x.text)+'</span><button data-del-task="'+i+'" class="ghost">×</button></label>').join('')+'<div class="add"><input id="custom" placeholder="Добавить действие"><button class="btn" id="addtask">+</button></div></div>';
