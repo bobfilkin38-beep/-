@@ -132,7 +132,7 @@ body{background:#050506}
 .hero:after,.hero p,.hero .eyebrow{display:none}
 .hero h1{font-size:22px;letter-spacing:-.6px;margin:0 0 13px;text-align:left}
 .hero .date-field{display:none}
-.hero:before{content:"";display:block}
+.hero:before{content:none!important;display:none!important}
 .today-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;font-size:18px;font-weight:800}
 .today-heading .pill{background:rgba(0,190,92,.14);border:0;color:#00c66a;font-size:12px;font-weight:800}
 .card{background:#08080a;border:1px solid rgba(255,255,255,.10);border-radius:19px;box-shadow:none;padding:16px;margin:11px 0}
@@ -451,6 +451,12 @@ body[data-theme="light"] .additional-steps{background:linear-gradient(145deg,#ff
 body[data-theme="light"] .additional-steps>strong{color:#51376a!important}
 body[data-theme="light"] .additional-steps .task{color:#554763!important}
 body[data-theme="light"] .additional-steps .add input{background:#fff!important;color:#30243c!important;border-color:rgba(133,88,177,.2)!important}
+
+/* Remove obsolete hidden progress node and visual-only artifacts */
+#pct,#pct[hidden]{display:none!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.hero:before{content:none!important;display:none!important}
+body[data-theme="light"] .hero h1{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important}
+.additional-steps>.sub{display:none!important}
 </style></head><body><main class="app">
 <header class="top"><div class="brand">✳ Мой ритм<small>ЛИЧНЫЙ ЕЖЕДНЕВНИК</small></div><div class="topright"><div class="date" id="topdate"></div><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">☀️</button></div></header>
 <section class="page active" id="today"><div class="hero"><div class="eyebrow">Твой день</div><h1>Твой день под контролем</h1><p>Не нужно успеть всё. Достаточно быть на своей стороне и сделать один следующий шаг.</p><div class="field date-field"><label>ВЫБРАТЬ ДЕНЬ</label><div class="date-wrap"><span class="date-badge"><b id="dateNumber">—</b><small id="dateMonth">—</small></span><input type="date" id="date" aria-label="Выбрать дату"></div></div></div>
@@ -463,7 +469,7 @@ body[data-theme="light"] .additional-steps .add input{background:#fff!important;
     <div class="summary-item"><div class="summary-circle mood-summary"><span id="moodmetric">—</span></div><b>Настроение</b><small>оценка дня</small></div>
   </div>
   <span id="bigpct" hidden>0%</span>
-  <span id="pct" hidden></span><div class="track" hidden><div class="fill" id="bar"></div></div>
+  <div class="track" hidden><div class="fill" id="bar"></div></div>
 </div>
 
 <div class="card sleep-entry-card"><div class="head"><h2>Сон и восстановление</h2><span class="pill">режим дня</span></div><div class="twocol"><div class="field"><label>Проснулся</label><input type="time" id="wake"></div><div class="field"><label>Уснул</label><input type="time" id="bed"></div></div><div class="pill" id="sleeptotal">Укажи время сна и пробуждения</div></div>
