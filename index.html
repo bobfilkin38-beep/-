@@ -457,6 +457,29 @@ body[data-theme="light"] .additional-steps .add input{background:#fff!important;
 .hero:before{content:none!important;display:none!important}
 body[data-theme="light"] .hero h1{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important}
 .additional-steps>.sub{display:none!important}
+
+/* Light theme: readable, light calendar date circles */
+body[data-theme="light"] #calendarStrip .cal-day .num{
+  background:#eee5f7!important;
+  color:#49345f!important;
+  border:1px solid rgba(132,91,173,.12)!important;
+  box-shadow:none!important;
+}
+body[data-theme="light"] #calendarStrip .cal-day.active .num{
+  background:linear-gradient(145deg,#a878ec,#7041b4)!important;
+  color:#fff!important;
+  border-color:transparent!important;
+}
+body[data-theme="light"] #calendarStrip .cal-day{
+  background:#fff!important;
+  color:#766982!important;
+  border-color:rgba(95,70,119,.14)!important;
+}
+body[data-theme="light"] #calendarStrip .cal-day.active{
+  background:#f0e5fa!important;
+  border-color:#9469bf!important;
+}
+
 </style></head><body><main class="app">
 <header class="top"><div class="brand">✳ Мой ритм<small>ЛИЧНЫЙ ЕЖЕДНЕВНИК</small></div><div class="topright"><div class="date" id="topdate"></div><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">☀️</button></div></header>
 <section class="page active" id="today"><div class="hero"><div class="eyebrow">Твой день</div><h1>Твой день под контролем</h1><p>Не нужно успеть всё. Достаточно быть на своей стороне и сделать один следующий шаг.</p><div class="field date-field"><label>ВЫБРАТЬ ДЕНЬ</label><div class="date-wrap"><span class="date-badge"><b id="dateNumber">—</b><small id="dateMonth">—</small></span><input type="date" id="date" aria-label="Выбрать дату"></div></div></div>
