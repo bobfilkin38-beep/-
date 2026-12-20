@@ -215,14 +215,53 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 .card{min-width:0;overflow:hidden}
 @media(max-width:360px){.twocol{gap:8px!important}.twocol>.field input[type="time"]{padding:9px 5px;font-size:15px}}
 
+
+/* Refined approved dark dashboard */
+:root{--bg:#070709;--bg2:#0b0a0e;--paper:#0b0a0e;--paper2:#211a2d;--hero1:#09090b;--hero2:#09090b;--line:rgba(207,177,244,.18);--accent:#bd91f5;--accent2:#8754d6;--soft:rgba(153,104,219,.15);--input:#100d16;--shadow:0 12px 30px rgba(0,0,0,.2)}
+body{background:#070709}
+.hero{background:#08080a;border-color:transparent;box-shadow:none;padding:17px 4px 10px;margin-bottom:8px}
+.hero h1{font-size:clamp(25px,6vw,32px);margin:7px 0}
+.hero p{display:none}
+.date-field{margin:10px 0 0!important;display:flex;align-items:center;gap:12px}
+.date-field label{display:none}
+.date-wrap{display:flex;align-items:center;gap:10px;width:100%}
+.date-badge{width:46px;height:46px;flex:none;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#21182e;border:1px solid var(--line);color:var(--accent);line-height:1.05}
+.date-badge b{font-size:16px}.date-badge small{font-size:9px;text-transform:uppercase}
+.date-wrap input[type=date]{flex:1;min-width:0;background:#100d16;border:1px solid var(--line);border-radius:13px;padding:10px;color:var(--muted);font-size:13px}
+.calendar-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:9px 0 14px}
+.cal-day{min-width:0;border:1px solid var(--line);background:#100d16;border-radius:13px;padding:8px 2px 7px;text-align:center;color:var(--muted);cursor:pointer}
+.cal-day .dow{display:block;font-size:9px;text-transform:uppercase;margin-bottom:5px}
+.cal-day .num{display:flex;width:27px;height:27px;margin:0 auto 5px;border-radius:50%;align-items:center;justify-content:center;font-size:12px;color:var(--ink);background:#211a2d}
+.cal-day .pct{display:block;font-size:9px;color:var(--accent)}
+.cal-day.active{border-color:var(--accent2);background:rgba(130,82,196,.2);box-shadow:0 0 0 1px rgba(167,123,230,.12)}
+.cal-day.active .num{background:linear-gradient(145deg,#a878ec,#7041b4);color:white}
+.progress-card{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:8px;background:#211a2d;border:1px solid rgba(202,167,240,.12);padding:19px;border-radius:22px}
+.progress-copy h2{font-size:16px}.progress-copy strong{display:block;font-size:42px;line-height:1.05;color:var(--accent);margin:9px 0}
+.progress-caption{font-size:11px;color:var(--muted)}
+.progress-ring{width:76px;height:76px;padding:0!important;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:15px;font-weight:800;position:relative;background:conic-gradient(var(--accent) var(--progress,0%),rgba(255,255,255,.1) 0);border:0!important;color:white}
+.progress-ring:before{content:"";position:absolute;inset:6px;background:#211a2d;border-radius:50%}
+.progress-ring:after{content:attr(data-label);position:relative;z-index:1;font-size:16px}
+.progress-ring{font-size:0!important}
+.progress-card .track{grid-column:1/-1}
+.metric{background:#211a2d;border-radius:17px}
+.card{background:#09090b;border-radius:21px;border-color:rgba(207,177,244,.17);backdrop-filter:none;-webkit-backdrop-filter:none}
+.habits-head{margin:18px 3px 4px}
+.habits-card{margin-top:7px}
+.twocol{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.twocol>.field{min-width:0;margin:8px 0}
+.twocol input[type=time]{width:100%;min-width:0;max-width:100%;height:48px;text-align:center;font-size:16px;padding:8px 3px;border-radius:13px}
+#sleeptotal{margin-top:6px}
+@media(max-width:370px){.calendar-strip{gap:4px}.cal-day{padding:7px 1px}.cal-day .num{width:24px;height:24px}.progress-card{grid-template-columns:minmax(0,1fr) 78px;padding:15px}.progress-ring{width:68px;height:68px}}
+
 </style></head><body><main class="app">
 <header class="top"><div class="brand">✳ Мой ритм<small>ЛИЧНЫЙ ЕЖЕДНЕВНИК</small></div><div class="topright"><div class="date" id="topdate"></div><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">☀️</button></div></header>
 <section class="page active" id="today"><div class="hero"><div class="eyebrow">Твой день</div><h1>Твой день под контролем</h1><p>Не нужно успеть всё. Достаточно быть на своей стороне и сделать один следующий шаг.</p><div class="field date-field"><label>ВЫБРАТЬ ДЕНЬ</label><div class="date-wrap"><span class="date-badge"><b id="dateNumber">—</b><small id="dateMonth">—</small></span><input type="date" id="date" aria-label="Выбрать дату"></div></div></div>
+<div class="calendar-strip" id="calendarStrip" aria-label="Календарь дней"></div>
 <div class="card progress-card"><div class="progress-copy"><h2>Прогресс дня</h2><strong id="bigpct">0%</strong><div class="progress-caption" id="count">0 из 4 пунктов</div></div><span class="pill progress-ring" id="pct">0%</span><div class="track"><div class="fill" id="bar"></div></div></div>
 <div class="grid"><div class="metric">🌙 <span>Сон</span><b id="sleepmetric">—</b></div><div class="metric">🌿 <span>Самочувствие</span><b id="moodmetric">—</b></div></div>
-<div class="card"><div class="head"><h2>Сон и восстановление</h2><span class="pill">без оценок</span></div><div class="twocol"><div class="field"><label>Лёг спать</label><input type="time" id="bed"></div><div class="field"><label>Проснулся</label><input type="time" id="wake"></div></div><div class="pill" id="sleeptotal">Укажи время сна</div></div>
+
 <div class="card"><h2>Как я сегодня?</h2><div class="field"><label>Настроение</label><div class="scale" id="mood"><button data-v="1">😞</button><button data-v="2">😕</button><button data-v="3">😐</button><button data-v="4">🙂</button><button data-v="5">😊</button></div></div><div class="field"><label>Энергия</label><div class="scale" id="energy"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div><div class="field"><label>Главный фокус</label><div class="chips" id="focus"><button class="chip" data-v="Музыка">🎵 Музыка</button><button class="chip" data-v="Тело">🥊 Тело</button><button class="chip" data-v="Работа">💼 Работа</button><button class="chip" data-v="Развитие">📖 Развитие</button><button class="chip" data-v="Отдых">☁️ Отдых</button></div></div></div>
-<div class="habits-head"><h2>Мои привычки</h2><span id="habitcount">0 из 4</span></div><div class="card habits-card"><div id="tasks"></div></div><div class="card week-card"><div class="head"><h2>Динамика недели</h2></div><div id="weekbars" class="weekbars"></div></div>
+<div class="habits-head"><h2>Мои привычки</h2><span id="habitcount">0 из 4</span></div><div class="card habits-card"><div id="tasks"></div></div><div class="card week-card"><div class="head"><h2>Динамика недели</h2></div><div id="weekbars" class="weekbars"></div></div><div class="card"><div class="head"><h2>Сон и восстановление</h2><span class="pill">без оценок</span></div><div class="twocol"><div class="field"><label>Лёг спать</label><input type="time" id="bed"></div><div class="field"><label>Проснулся</label><input type="time" id="wake"></div></div><div class="pill" id="sleeptotal">Укажи время сна</div></div>
 <div class="card"><h2>Несколько строк о дне</h2><div class="field"><label>Что сегодня было хорошего?</label><textarea id="good" placeholder="Даже что-то небольшое…"></textarea></div><div class="field"><label>Мысли, состояние, что хочется зафиксировать</label><textarea id="reflection" placeholder="Здесь можно быть честным."></textarea></div><div class="field"><label>Что поможет мне завтра?</label><textarea id="tomorrow" placeholder="Один небольшой шаг…"></textarea></div></div>
 <div class="toolbar"><button class="btn" id="save">Сохранить день</button><button class="ghost" data-go="history">История дней</button></div></section>
 <section class="page" id="history"><div class="eyebrow">Путь, а не гонка</div><h1>История дней</h1><p class="note">Пропущенные дни не обнуляют твой путь. Возвращайся к записям, когда захочешь.</p><div class="card"><div class="head"><h2>Статистика</h2><span class="pill" id="week">—</span></div><div class="grid"><div class="metric">✓ <span>Отмечено действий</span><b id="weektasks">0</b></div><div class="metric">🌙 <span>Средний сон</span><b id="weeksleep">—</b></div></div><p class="note" id="weekmood"></p></div><div class="card"><div class="head"><h2>Динамика за 14 дней</h2><span class="pill" id="chartperiod">—</span></div><div class="chart-block"><div class="chart-title">Активность · выполненные шаги</div><div id="activitychart"></div></div><div class="chart-block"><div class="chart-title">Самочувствие · настроение и энергия</div><div id="wellbeingchart"></div><div class="chart-legend"><span><i class="legend-dot"></i>Настроение</span><span><i class="legend-dot energy"></i>Энергия</span></div></div><div class="chart-block"><div class="chart-title">Сон · продолжительность</div><div id="sleepchart"></div></div></div><div class="card history-card"><h2>История</h2><div id="historylist"></div></div><div class="card"><h2>Первые 14 дней</h2><p class="note">Старые отметки перенесены из прежнего трекера и сохранены в общей истории.</p><div id="legacy"></div></div></section>
@@ -264,7 +303,20 @@ const mood=points('mood'),energy=points('energy');
 if(!mood.length&&!energy.length){$('wellbeingchart').innerHTML=empty;return}
 $('wellbeingchart').innerHTML='<svg class="trend-chart" viewBox="0 0 1000 120" preserveAspectRatio="none" role="img" aria-label="Динамика настроения и энергии от 1 до 5"><line x1="0" y1="12" x2="1000" y2="12" stroke="var(--line)" stroke-dasharray="4 7"/><line x1="0" y1="62" x2="1000" y2="62" stroke="var(--line)" stroke-dasharray="4 7"/><line x1="0" y1="112" x2="1000" y2="112" stroke="var(--line)" stroke-dasharray="4 7"/><g class="mood-line">'+line(mood)+'</g><g class="energy-line">'+line(energy)+'</g></svg><div class="chart-axis"><span>1 · низко</span><span>3 · средне</span><span>5 · высоко</span></div>';
 }
+
+function renderCalendar(){
+ const root=$('calendarStrip');if(!root)return;
+ const center=parse(selected);
+ root.innerHTML=Array.from({length:7},(_,i)=>{
+  const d=new Date(center);d.setDate(center.getDate()+i-3);const key=dateKey(d),entry=state.days[key];
+  const pct=entry&&total(entry)?Math.round(done(entry)/total(entry)*100):0;
+  const wd=d.toLocaleDateString('ru-RU',{weekday:'short'}).replace('.','');
+  return '<button type="button" class="cal-day '+(key===selected?'active':'')+'" data-day="'+key+'"><span class="dow">'+wd+'</span><span class="num">'+d.getDate()+'</span><span class="pct">'+pct+'%</span></button>';
+ }).join('');
+ root.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=b.dataset.day;render()});
+}
 function render(){
+renderCalendar();
 let d=day();$('date').value=selected;$('dateNumber').textContent=String(parse(selected).getDate()).padStart(2,'0');$('dateMonth').textContent=parse(selected).toLocaleDateString('ru-RU',{month:'short'}).replace('.','');$('topdate').textContent=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 $('bed').value=d.sleep?.bed||'';$('wake').value=d.sleep?.wake||'';let sl=mins(d);$('sleeptotal').textContent=sl==null?'Укажи время сна и пробуждения':'Получилось поспать: '+duration(sl);$('sleepmetric').textContent=duration(sl);$('moodmetric').textContent=d.mood?['','😞','😕','😐','🙂','😊'][d.mood]+' '+d.mood+'/5':'—';
 ['mood','energy'].forEach(k=>$(k).querySelectorAll('button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===d[k])));
