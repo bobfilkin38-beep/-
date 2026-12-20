@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24005f"/><stop offset=".52" stop-color="#16003f"/><stop offset="1" stop-color="#08001e"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6a4ff"/><stop offset=".45" stop-color="#8c20ff"/><stop offset="1" stop-color="#4c00c9"/></linearGradient>
+ <linearGradient id="mark" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#ffd4ff"/><stop offset=".42" stop-color="#d875ff"/><stop offset="1" stop-color="#8b24ff"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="24" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+<rect x="14" y="14" width="996" height="996" rx="208" fill="none" stroke="url(#rim)" stroke-width="12" opacity=".9"/>
+<path d="M512 112 C760 112 912 264 912 512 C912 760 760 912 512 912 C264 912 112 760 112 512 C112 264 264 112 512 112Z" fill="#6c16dc" opacity=".10"/>
+<path d="M300 718 C252 675 250 610 291 548 L497 239 C520 205 545 174 576 147 C551 211 542 267 549 313 C554 350 573 381 596 407 L472 590 C448 554 416 536 376 541 C337 546 309 578 309 618 C309 663 344 695 391 695 C423 695 451 681 475 654 L615 474 C659 418 712 380 776 380 C846 380 896 433 896 503 C896 541 883 575 858 612 L637 934 C665 854 665 796 641 755 C621 721 588 696 550 679 L687 478 C708 447 734 432 763 432 C790 432 810 451 810 480 C810 499 803 517 789 536 L588 809 C540 874 474 911 394 911 C328 911 272 879 244 827 C220 783 239 746 300 718Z" fill="url(#mark)" filter="url(#glow)" transform="translate(-36 -40) scale(1.06)"/>
+<path d="M377 600 C410 600 436 626 436 659 C436 692 410 718 377 718 C344 718 318 692 318 659 C318 626 344 600 377 600Z" fill="#17003f"/>
+</svg>
