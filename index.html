@@ -480,6 +480,48 @@ body[data-theme="light"] #calendarStrip .cal-day.active{
   border-color:#9469bf!important;
 }
 
+
+/* Light theme calendar: show every date as a readable numeral, not a dark disk */
+body[data-theme="light"] #calendarStrip button.cal-day > span.num,
+body[data-theme="light"] .calendar-strip button.cal-day > span.num {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:29px!important;
+  height:29px!important;
+  min-width:29px!important;
+  min-height:29px!important;
+  margin:0 auto 5px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:9px!important;
+  background:transparent!important;
+  background-image:none!important;
+  color:#49345f!important;
+  box-shadow:none!important;
+  font-weight:800!important;
+  opacity:1!important;
+  visibility:visible!important;
+  -webkit-text-fill-color:#49345f!important;
+}
+body[data-theme="light"] #calendarStrip button.cal-day.active > span.num,
+body[data-theme="light"] .calendar-strip button.cal-day.active > span.num {
+  background:#7540c9!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border-radius:10px!important;
+}
+body[data-theme="light"] #calendarStrip button.cal-day,
+body[data-theme="light"] .calendar-strip button.cal-day {
+  background:#fff!important;
+  color:#756982!important;
+}
+body[data-theme="light"] #calendarStrip button.cal-day.active,
+body[data-theme="light"] .calendar-strip button.cal-day.active {
+  background:#f0e5fa!important;
+  color:#49345f!important;
+}
+
 </style></head><body><main class="app">
 <header class="top"><div class="brand">✳ Мой ритм<small>ЛИЧНЫЙ ЕЖЕДНЕВНИК</small></div><div class="topright"><div class="date" id="topdate"></div><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">☀️</button></div></header>
 <section class="page active" id="today"><div class="hero"><div class="eyebrow">Твой день</div><h1>Твой день под контролем</h1><p>Не нужно успеть всё. Достаточно быть на своей стороне и сделать один следующий шаг.</p><div class="field date-field"><label>ВЫБРАТЬ ДЕНЬ</label><div class="date-wrap"><span class="date-badge"><b id="dateNumber">—</b><small id="dateMonth">—</small></span><input type="date" id="date" aria-label="Выбрать дату"></div></div></div>
