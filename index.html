@@ -595,6 +595,17 @@ function renderCalendar(){
   const wd=d.toLocaleDateString('ru-RU',{weekday:'short'}).replace('.','');
   return '<button type="button" class="cal-day '+(key===selected?'active':'')+'" data-day="'+key+'"><span class="dow">'+wd+'</span><span class="num">'+d.getDate()+'</span><span class="pct">'+pct+'%</span></button>';
  }).join('');
+ if(document.body.dataset.theme==='light'){
+  root.querySelectorAll('.cal-day .num').forEach(el=>{
+   const active=el.closest('.cal-day')?.classList.contains('active');
+   el.style.setProperty('background',active?'#7540c9':'transparent','important');
+   el.style.setProperty('background-image','none','important');
+   el.style.setProperty('color',active?'#ffffff':'#49345f','important');
+   el.style.setProperty('-webkit-text-fill-color',active?'#ffffff':'#49345f','important');
+   el.style.setProperty('border',active?'0':'0','important');
+   el.style.setProperty('box-shadow','none','important');
+  });
+ }
  root.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=b.dataset.day;render()});
 }
 function render(){
