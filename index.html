@@ -207,6 +207,14 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 #tasks .area strong{line-height:1.25}
 .progress-ring,.weekbar-fill,.weekbar-track{transform:translateZ(0)}
 @media(min-resolution:2dppx){.progress-ring{border-width:0}.card,.area{border-width:1px}}
+
+/* iPhone form-control sizing: prevent sleep fields from overlapping */
+.twocol{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;width:100%;min-width:0}
+.twocol>.field{min-width:0;width:100%;max-width:100%;margin:12px 0}
+.twocol>.field input[type="time"]{display:block;width:100%;min-width:0;max-width:100%;height:48px;box-sizing:border-box;padding:10px 8px;font-size:16px;line-height:1.2;border-radius:14px;-webkit-appearance:none;appearance:none}
+.card{min-width:0;overflow:hidden}
+@media(max-width:360px){.twocol{gap:8px!important}.twocol>.field input[type="time"]{padding:9px 5px;font-size:15px}}
+
 </style></head><body><main class="app">
 <header class="top"><div class="brand">✳ Мой ритм<small>ЛИЧНЫЙ ЕЖЕДНЕВНИК</small></div><div class="topright"><div class="date" id="topdate"></div><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">☀️</button></div></header>
 <section class="page active" id="today"><div class="hero"><div class="eyebrow">Твой день</div><h1>Твой день под контролем</h1><p>Не нужно успеть всё. Достаточно быть на своей стороне и сделать один следующий шаг.</p><div class="field date-field"><label>ВЫБРАТЬ ДЕНЬ</label><div class="date-wrap"><span class="date-badge"><b id="dateNumber">—</b><small id="dateMonth">—</small></span><input type="date" id="date" aria-label="Выбрать дату"></div></div></div>
