@@ -421,6 +421,36 @@ input,textarea,select{font-size:16px!important}
 @supports(padding:max(0px)){
   .app{padding-bottom:max(104px,calc(92px + env(safe-area-inset-bottom)))}
 }
+
+/* Targeted visual cleanup: summary progress + additional steps + daylight theme */
+.summary-card{padding:11px 12px 10px;margin:8px 0 10px}
+.summary-title{margin-bottom:7px}
+.summary-items{gap:5px}
+.summary-item{gap:4px}
+.summary-circle{width:58px;height:58px}
+.progress-summary{position:relative;isolation:isolate;overflow:hidden}
+.progress-summary:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#211a31;z-index:0;pointer-events:none}
+.progress-summary span{position:relative;z-index:1;display:block;line-height:1;text-align:center}
+.additional-steps{padding-top:12px;padding-bottom:12px}
+.additional-steps>strong{display:block;margin:0 0 7px}
+.additional-steps>.sub{display:none!important}
+.hero:before{content:none!important;display:none!important}
+body[data-theme="light"]{background:radial-gradient(ellipse at 12% 0%,rgba(179,135,226,.17),transparent 42%),#f5f1fa!important;color:#30243c}
+body[data-theme="light"] .hero,
+body[data-theme="light"] #today .hero{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
+body[data-theme="light"] .hero:before,
+body[data-theme="light"] .hero:after{display:none!important;content:none!important}
+body[data-theme="light"] .hero h1{color:#352543!important;text-shadow:none!important}
+body[data-theme="light"] .summary-card{background:linear-gradient(145deg,#fff,#f6effd)!important;border:1px solid rgba(133,88,177,.17)!important;box-shadow:0 8px 22px rgba(78,48,105,.07)!important}
+body[data-theme="light"] .summary-circle{background:#f0e7f9!important;border:1px solid rgba(132,86,180,.2)!important;color:#51376a!important;box-shadow:inset 0 0 12px rgba(153,101,207,.07)!important}
+body[data-theme="light"] .progress-summary{background:conic-gradient(#9b62d5 var(--progress,0%),#e9dff2 0)!important;border:0!important}
+body[data-theme="light"] .progress-summary:before{background:#fff!important}
+body[data-theme="light"] .progress-summary span{color:#51376a!important}
+body[data-theme="light"] .summary-title{color:#8155a8!important}
+body[data-theme="light"] .additional-steps{background:linear-gradient(145deg,#fff,#faf6fd)!important;border:1px solid rgba(133,88,177,.14)!important;border-radius:17px!important;box-shadow:0 5px 16px rgba(78,48,105,.05)!important}
+body[data-theme="light"] .additional-steps>strong{color:#51376a!important}
+body[data-theme="light"] .additional-steps .task{color:#554763!important}
+body[data-theme="light"] .additional-steps .add input{background:#fff!important;color:#30243c!important;border-color:rgba(133,88,177,.2)!important}
 </style></head><body><main class="app">
 <header class="top"><div class="brand">✳ Мой ритм<small>ЛИЧНЫЙ ЕЖЕДНЕВНИК</small></div><div class="topright"><div class="date" id="topdate"></div><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">☀️</button></div></header>
 <section class="page active" id="today"><div class="hero"><div class="eyebrow">Твой день</div><h1>Твой день под контролем</h1><p>Не нужно успеть всё. Достаточно быть на своей стороне и сделать один следующий шаг.</p><div class="field date-field"><label>ВЫБРАТЬ ДЕНЬ</label><div class="date-wrap"><span class="date-badge"><b id="dateNumber">—</b><small id="dateMonth">—</small></span><input type="date" id="date" aria-label="Выбрать дату"></div></div></div>
@@ -506,7 +536,7 @@ $('good').value=d.good||'';$('reflection').value=d.reflection||d.note||'';$('tom
 let n=done(d),t=total(d),p=t?Math.round(n/t*100):0;$('bar').style.width=p+'%';$('ringLabel').textContent=p+'%';$('bigpct').textContent=p+'%';$('count').textContent=n+' из '+t+' пунктов';$('habitcount').textContent=n+' из '+t;document.querySelector('.progress-summary').style.setProperty('--progress',p+'%');document.querySelector('.progress-summary').setAttribute('aria-label','Прогресс дня '+p+' процентов');
 let defs=[['music','🎵','Музыка','Писать, записывать, слушать','Выполнено'],['body','🥊','Спорт','Тренировка или восстановление','Выполнено'],['reading','📖','Чтение','Чтение и новые знания','Выполнено'],['project','✎','Дневник','Шаг к проекту или доходу','Выполнено']];
 $('tasks').innerHTML=defs.map(a=>'<div class="area"><strong>'+a[2]+'</strong><div class="sub">'+a[3]+'</div><label class="task '+(d.tasks[a[0]]?'done':'')+'"><input type="checkbox" data-task="'+a[0]+'" '+(d.tasks[a[0]]?'checked':'')+'><span>'+(d.tasks[a[0]]?'Выполнено':'Ожидает')+'</span></label></div>').join('')+
-'<div class="area"><strong>✳ Дополнительные шаги</strong><div class="sub">Только то, что действительно важно сегодня</div>'+(d.custom||[]).map((x,i)=>'<label class="task '+(x.done?'done':'')+'"><input type="checkbox" data-custom="'+i+'" '+(x.done?'checked':'')+'><span>'+safe(x.text)+'</span><button data-del-task="'+i+'" class="ghost">×</button></label>').join('')+'<div class="add"><input id="custom" placeholder="Добавить действие"><button class="btn" id="addtask">+</button></div></div>';
+'<div class="area additional-steps"><strong>✳ Дополнительные шаги</strong>'+(d.custom||[]).map((x,i)=>'<label class="task '+(x.done?'done':'')+'"><input type="checkbox" data-custom="'+i+'" '+(x.done?'checked':'')+'><span>'+safe(x.text)+'</span><button data-del-task="'+i+'" class="ghost">×</button></label>').join('')+'<div class="add"><input id="custom" placeholder="Добавить действие"><button class="btn" id="addtask">+</button></div></div>';
 $('tasks').querySelectorAll('[data-task]').forEach(b=>b.onchange=()=>{d.tasks[b.dataset.task]=b.checked;save();render()});
 $('tasks').querySelectorAll('[data-custom]').forEach(b=>b.onchange=()=>{d.custom[+b.dataset.custom].done=b.checked;save();render()});
 $('tasks').querySelectorAll('[data-del-task]').forEach(b=>b.onclick=()=>{d.custom.splice(+b.dataset.delTask,1);save();render()});
