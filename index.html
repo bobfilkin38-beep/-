@@ -253,6 +253,24 @@ body{background:#070709}
 #sleeptotal{margin-top:6px}
 @media(max-width:370px){.calendar-strip{gap:4px}.cal-day{padding:7px 1px}.cal-day .num{width:24px;height:24px}.progress-card{grid-template-columns:minmax(0,1fr) 78px;padding:15px}.progress-ring{width:68px;height:68px}}
 
+
+/* Final mobile layout correction */
+#pct.progress-ring{display:grid!important;place-items:center!important;position:relative!important;isolation:isolate!important;width:72px!important;height:72px!important;min-width:72px!important;padding:0!important;border:0!important;border-radius:50%!important;font-size:0!important;line-height:1!important;overflow:visible!important}
+#pct.progress-ring:before{content:attr(data-label)!important;position:relative!important;z-index:2!important;display:block!important;font-size:17px!important;font-weight:800!important;line-height:1!important;color:#fff!important;transform:none!important}
+#pct.progress-ring:after{content:""!important;position:absolute!important;inset:7px!important;z-index:1!important;border-radius:50%!important;background:#211a31!important}
+.progress-card{grid-template-columns:minmax(0,1fr) 82px!important;align-items:center!important;gap:12px!important}
+.progress-card .track{display:none!important}
+.twocol{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important;gap:10px!important;width:100%!important}
+.twocol>.field{display:flex!important;flex-direction:column!important;gap:7px!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important}
+.twocol>.field label{display:block!important;white-space:nowrap!important;font-size:12px!important}
+.twocol>.field input[type=time]{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;height:46px!important;box-sizing:border-box!important;margin:0!important;padding:8px 4px!important;text-align:center!important;border-radius:14px!important;font-size:16px!important;line-height:1!important;overflow:hidden!important}
+#sleeptotal{display:inline-flex!important;margin-top:12px!important;max-width:100%!important;white-space:normal!important}
+#calendarStrip{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important;width:100%!important;margin:10px 0 14px!important}
+#calendarStrip .cal-day{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:70px!important;padding:7px 1px!important}
+#calendarStrip .cal-day .num{flex:none!important;margin:0 auto 5px!important}
+#calendarStrip .cal-day .pct{display:block!important;font-variant-numeric:tabular-nums!important}
+@media(max-width:370px){.progress-card{grid-template-columns:minmax(0,1fr) 76px!important;padding:15px!important}#pct.progress-ring{width:66px!important;height:66px!important;min-width:66px!important}.twocol{gap:7px!important}.twocol>.field input[type=time]{font-size:15px!important}}
+
 </style></head><body><main class="app">
 <header class="top"><div class="brand">✳ Мой ритм<small>ЛИЧНЫЙ ЕЖЕДНЕВНИК</small></div><div class="topright"><div class="date" id="topdate"></div><button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">☀️</button></div></header>
 <section class="page active" id="today"><div class="hero"><div class="eyebrow">Твой день</div><h1>Твой день под контролем</h1><p>Не нужно успеть всё. Достаточно быть на своей стороне и сделать один следующий шаг.</p><div class="field date-field"><label>ВЫБРАТЬ ДЕНЬ</label><div class="date-wrap"><span class="date-badge"><b id="dateNumber">—</b><small id="dateMonth">—</small></span><input type="date" id="date" aria-label="Выбрать дату"></div></div></div>
